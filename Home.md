@@ -1,4 +1,4 @@
-# Welcome to the Imperio wiki.
+Welcome to the Imperio wiki.
 
 Imperio provides developers with an SDK that creates a bridge between native mobile inputs and sensor data with desktop interaction, requiring minimal code and knowledge of the underlying technologies.
 

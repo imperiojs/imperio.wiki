@@ -1,7 +1,7 @@
 ### These are a few example implementations
 
-### Fluctus
+### [Fluctus](https://github.com/imperiojs/fluctus)
 
 ### Umbra
 
-### Iacto
+### [Iacto](https://github.com/imperiojs/iacto)

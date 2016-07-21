@@ -79,6 +79,12 @@ Optional final parameter to define a method for modifying the event data before 
 ```javascript
 imperio.emitGeoLocation(localCallback[optional], modifyDataCallback[optional]);
 ```
+**localCallback[optional]**
+Optional parameter to define any action you would like to occur when you invoke this method.  This function will receive the Geolocation Object defined below.  This is a great place to update the emitting devices view based on the new event.
+
+**modifyDataCallback[optional]**
+Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners. 
+
 **Geolocation Object**
 <table>
   <thead>

@@ -9,10 +9,17 @@ npm install imperio --save
 <script src='./dist/imperio.min.js'></script>
 ```
 The above code needs to included on all client side html pages that makes use of Imperio
-
 ```javascript
-\\client js
+//desktop browser js
+imperio.listenerRoomSetup();
 ```
+One client sets up connection, generally the desktop browser, setups connection and listens for an emit from other clients. However, any client can setup and listen for a socket emit as long as the line above is in their js file
+```javascript
+//desktop browser js
+imperio.emitRoomSetup();
+```
+
+
 
 ### Server Side Implementation
 Imperio serve side functions are currently Express middleware. Implementing Imperio will require Express to be installed and required. We use several Express middleware (body-parser, cookie-parser, useragent) which are invoked before imperio middleware is invoked. These middleware handle the creation of connection sessions and authenticates connections to these sessions.
@@ -28,7 +35,7 @@ app.use(express.static(path.join(`{path/from/server/to/node_modules}/node_module
 Add a static route so your client will get the correct files from our node module
 
 ```javascript
-app.get('/', imperio.init(),
+app.get('/:nonce', imperio.init(),
    (req, res) => {
      if (req.imperio.isDesktop) {
        res.sendFile(path.join(__dirname, "route/from/server/to/desktop/html/file"));
@@ -40,22 +47,6 @@ app.get('/', imperio.init(),
 ```
 The above is the example of how a developer would implement a server GET route. Imperio.init() is included as middleware in your GET route.
 
-```javascript
-app.post('/', imperio.init(),
-  (req, res) => {
-    if (req.imperio.isMobile) {
-      if (req.imperio.connected) {
-        res.sendFile(path.join(__dirname, "route/from/server/to/desktop/html/file");
-      } else {
-        res.sendFile(path.join(__dirname, "route/from/server/to/desktop/html/file");
-      }
-    } else {
-      res.sendFile(path.join(__dirname, "route/to/404/page"));
-    }
-  }
-);
-```
-
-The above is an example of how a developer would implement a POST route.
+And that's it! Now go forth and build awesome things.
 
 

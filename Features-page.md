@@ -8,6 +8,7 @@ We provide methods to read from the sharing device and send accelerometer, gyros
 
 ```javascript
 imperio.emitAcceleration.gravity(localCallback[optional], modifyDataCallback[optional]);
+imperio.emitAcceleration.noGravity(localCallback[optional], modifyDataCallback[optional]);
 ```
 **Acceleration Object**
 <table>

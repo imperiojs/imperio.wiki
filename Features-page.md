@@ -38,11 +38,11 @@ Optional final parameter to define a method for modifying the event data before 
     </tr>
     <tr>
       <td>start</td>
-      <td>Boolean for continuous event (pinch, pan, rotate) to identify when the event begins.</td>
+      <td>Boolean for continuous events (pinch, pan, rotate) to identify when the event begins.</td>
     </tr>
     <tr>
       <td>end</td>
-      <td>Boolean for continuous event (pinch, pan, rotate) to identify when the event ends.</td>
+      <td>Boolean for continuous events (pinch, pan, rotate) to identify when the event ends.</td>
     </tr>
     <tr>
       <td>deltaX</td>

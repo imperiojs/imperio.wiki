@@ -1,7 +1,6 @@
 # Using the Client Methods
 The front-end library is split into 3 main Categories: Emitter, Listener, and Connection Methods. Also, the Emitter and Listener methods can be categorized as Sensor based or Gesture based.
 
-
 # Emitters
 ## Sensors:
 We provide methods to read from the sharing device and send accelerometer, gyroscope, and gps data.
@@ -15,9 +14,11 @@ imperio.emitAcceleration.gravity(localCallback[optional], modifyDataCallback[opt
 imperio.emitAcceleration.noGravity(localCallback[optional], modifyDataCallback[optional]);
 ```
 **localCallback[optional]**
+
 Optional parameter to define any action you would like to occur each time the event is fired.  This function will receive the Acceleration Object built each time the devicemotion event fires.  This is a great place to update the emitting devices view based on the new event.
 
 **modifyDataCallback[optional]**
+
 Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
 
 **Acceleration Object**
@@ -44,13 +45,17 @@ Optional final parameter to define a method for modifying the event data before 
   </tbody>
 </table>
 ### Gyroscope:
+This method allows you to share gyroscope data from your mobile device as it is read.  
+
 ```javascript
 imperio.emitGyroscope(localCallback[optional], modifyDataCallback[optional]);
 ```
 **localCallback[optional]**
+
 Optional parameter to define any action you would like to occur each time the event is fired.  This function will receive the Gyroscope Object built each time the deviceorientation event fires.  This is a great place to update the emitting devices view based on the new event.
 
 **modifyDataCallback[optional]**
+
 Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
 
 **Gyroscope Object**
@@ -78,13 +83,17 @@ Optional final parameter to define a method for modifying the event data before 
 </table>
 
 ### Geolocation:
+This method will request the current gps location and share with connected listening devices.
+
 ```javascript
 imperio.emitGeoLocation(localCallback[optional], modifyDataCallback[optional]);
 ```
 **localCallback[optional]**
+
 Optional parameter to define any action you would like to occur when you invoke this method.  This function will receive the Geolocation Object defined below.  This is a great place to update the emitting devices view based on the new event.
 
 **modifyDataCallback[optional]**
+
 Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners. 
 
 **Geolocation Object**
@@ -109,22 +118,27 @@ Optional final parameter to define a method for modifying the event data before 
 
 ## Gestures:
 This method adds an event listener for the gesture of your choice [(options)](https://github.com/imperiojs/imperio/blob/master/lib/client/Emitters/gesture.js) and emits that data to connected listening devices.
+
 ```javascript
 imperio.gesture('gesture', htmlElement, localCallback[optional], modifyDataCallback[optional]);
 ```
 **gesture**
+
 This option determines which type of gesture to emit to any connected listener devices (options being swipe, tap, pan, pinch, rotate, press, pressUp).
 
 **htmlElement**
+
 Defines on which particular DOM element to attach the gesture recognizer.
 
 **localCallback[optional]**
+
 Optional parameter to define any action you would like to occur each time the event is fired.  This function will receive the event object received when the gesture fires as it's 1st parameter.  This is a great place to update the emitting devices view based on the new event.
 
 **modifyDataCallback[optional]**
+
 Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
 
-## Event Object
+## Event Object:
 <table>
   <thead>
     <tr>
@@ -240,13 +254,16 @@ Optional final parameter to define a method for modifying the event data before 
 
 ## Discretionary Data:
 In order to provide more flexibility and communication options, we also provide a data channel that you can use to send any other type of data that you choose.  This could be the current player's turn in a game for example.
+
 ```javascript
 imperio.emitData(callback, data);
 ```
 **callback**
+
 Define any action you would like to occur each time you send data.  This function will receive whatever data you pass in as its first parameter. This is a great place to update the emitting devices view as well.
 
 **data**
+
 Use this data to pass information between devices for any purpose you desire. This may be a USVString, a Blob, an ArrayBuffer, or an ArrayBufferView.    
 
 #Listeners

@@ -6,7 +6,9 @@ The front-end library is split into 3 main Categories: Emitter, Listener, and Co
 ## Sensors:
 We provide methods to read from the sharing device and send accelerometer, gyroscope, and gps data.
 ### Acceleration:
+Add one of our acceleration sharing methods to your mobile device javascript and you can send movement data as it is read from the accelerometer. You can select to use data including or excluding gravity.  
 
+**Note:** Android and iPhone devices report acceleration in opposite values.
 
 ```javascript
 imperio.emitAcceleration.gravity(localCallback[optional], modifyDataCallback[optional]);

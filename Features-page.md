@@ -4,7 +4,7 @@ The front-end library is split into 3 main Categories: Emitter, Listener, and Co
 
 ## Emitters
 ### Sensors:
-We provide methods to read from the sharing device and share accelerometer, gyroscope, and gps data.
+We provide methods to read from the sharing device and send accelerometer, gyroscope, and gps data.
 
 ### Gestures:
 This method adds an event listener for the gesture of your choice [(options)](https://github.com/imperiojs/imperio/blob/master/lib/client/Emitters/gesture.js) and emits that data to connected listening devices.
@@ -22,6 +22,119 @@ Optional parameter to define any action you would like to occur each time the ev
 
 **modifyDataCallback[optional]**
 Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
+
+**Event Object**
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>type</td>
+      <td>Name of the event. Like <code class="highlighter-rouge">pan</code>.</td>
+    </tr>
+    <tr>
+      <td>start</td>
+      <td>Boolean for continuous event (pinch, pan, rotate) to identify when the event begins.</td>
+    </tr>
+    <tr>
+      <td>end</td>
+      <td>Boolean for continuous event (pinch, pan, rotate) to identify when the event ends.</td>
+    </tr>
+    <tr>
+      <td>deltaX</td>
+      <td>Movement of the X axis.</td>
+    </tr>
+    <tr>
+      <td>deltaY</td>
+      <td>Movement of the Y axis.</td>
+    </tr>
+    <tr>
+      <td>deltaTime</td>
+      <td>Total time in ms since the first input.</td>
+    </tr>
+    <tr>
+      <td>distance</td>
+      <td>Distance moved.</td>
+    </tr>
+    <tr>
+      <td>angle</td>
+      <td>Angle moved.</td>
+    </tr>
+    <tr>
+      <td>velocityX</td>
+      <td>Velocity on the X axis, in px/ms.</td>
+    </tr>
+    <tr>
+      <td>velocityY</td>
+      <td>Velocity on the Y axis, in px/ms</td>
+    </tr>
+    <tr>
+      <td>velocity</td>
+      <td>Highest velocityX/Y value.</td>
+    </tr>
+    <tr>
+      <td>direction</td>
+      <td>Direction moved. Matches the <code class="highlighter-rouge">DIRECTION</code> constants.</td>
+    </tr>
+    <tr>
+      <td>offsetDirection</td>
+      <td>Direction moved from it’s starting point. Matches the <code class="highlighter-rouge">DIRECTION</code> constants.</td>
+    </tr>
+    <tr>
+      <td>scale</td>
+      <td>Scaling that has been done when multi-touch. 1 on a single touch.</td>
+    </tr>
+    <tr>
+      <td>rotation</td>
+      <td>Rotation (in deg) that has been done when multi-touch. 0 on a single touch.</td>
+    </tr>
+    <tr>
+      <td>center</td>
+      <td>Center position for multi-touch, or just the single pointer.</td>
+    </tr>
+    <tr>
+      <td>srcEvent</td>
+      <td>Source event object, type <code class="highlighter-rouge">TouchEvent</code>, <code class="highlighter-rouge">MouseEvent</code> or <code class="highlighter-rouge">PointerEvent</code>.</td>
+    </tr>
+    <tr>
+      <td>target</td>
+      <td>Target that received the event.</td>
+    </tr>
+    <tr>
+      <td>pointerType</td>
+      <td>Primary pointer type, could be <code class="highlighter-rouge">touch</code>, <code class="highlighter-rouge">mouse</code>, <code class="highlighter-rouge">pen</code> or <code class="highlighter-rouge">kinect</code>.</td>
+    </tr>
+    <tr>
+      <td>eventType</td>
+      <td>Event type, matches the <code class="highlighter-rouge">INPUT</code> constants.</td>
+    </tr>
+    <tr>
+      <td>isFirst</td>
+      <td><code class="highlighter-rouge">true</code> when the first input.</td>
+    </tr>
+    <tr>
+      <td>isFinal</td>
+      <td><code class="highlighter-rouge">true</code> when the final (last) input.</td>
+    </tr>
+    <tr>
+      <td>pointers</td>
+      <td>Array with all pointers, including the ended pointers (<code class="highlighter-rouge">touchend</code>, <code class="highlighter-rouge">mouseup</code>).</td>
+    </tr>
+    <tr>
+      <td>changedPointers</td>
+      <td>Array with all new/moved/lost pointers.</td>
+    </tr>
+    <tr>
+      <td>preventDefault</td>
+      <td>Reference to the <code class="highlighter-rouge">srcEvent.preventDefault()</code> method. Only for experts!</td>
+    </tr>
+  </tbody>
+</table>
+
 
 ### Discretionary Data
 In order to provide more flexibility and communication options, we also provide a data channel that you can use to send any other type of data that you choose.  This could be the current player's turn in a game for example.

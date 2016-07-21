@@ -5,7 +5,36 @@ The front-end library is split into 3 main Categories: Emitter, Listener, and Co
 ## Emitters
 ### Sensors:
 We provide methods to read from the sharing device and send accelerometer, gyroscope, and gps data.
+```javascript
+imperio.emitAcceleration.gravity(localCallback[optional], modifyDataCallback[optional]);
+```
 
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>type</td>
+      <td>Name of the event. Like <code class="highlighter-rouge">pan</code>.</td>
+    </tr>
+    <tr>
+      <td>start</td>
+      <td>Boolean for continuous events (pinch, pan, rotate) to identify when the event begins.</td>
+    </tr>
+    <tr>
+      <td>end</td>
+      <td>Boolean for continuous events (pinch, pan, rotate) to identify when the event ends.</td>
+    </tr>
+    <tr>
+      <td>deltaX</td>
+      <td>Movement of the X axis.</td>
+    </tr>
+  </tbody>
+</table>
 ### Gestures:
 This method adds an event listener for the gesture of your choice [(options)](https://github.com/imperiojs/imperio/blob/master/lib/client/Emitters/gesture.js) and emits that data to connected listening devices.
 ```javascript
@@ -23,7 +52,7 @@ Optional parameter to define any action you would like to occur each time the ev
 **modifyDataCallback[optional]**
 Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
 
-**Event Object**
+### Event Object
 <table>
   <thead>
     <tr>
@@ -135,6 +164,7 @@ Optional final parameter to define a method for modifying the event data before 
   </tbody>
 </table>
 
+* The tap gesture receives the [mouseClick](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) event from the global window.
 
 ### Discretionary Data
 In order to provide more flexibility and communication options, we also provide a data channel that you can use to send any other type of data that you choose.  This could be the current player's turn in a game for example.

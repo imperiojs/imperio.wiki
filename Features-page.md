@@ -3,7 +3,8 @@ The front-end library is split into 3 main Categories: Emitter, Listener, and Co
 
 # Emitters
 ## Sensors:
-We provide methods to read from the sharing device and send accelerometer, gyroscope, and gps data.
+We provide methods to read from the sharing device and send accelerometer, gyroscope, and gps data. All emitter methods will dynamically switch between WebSockets and WebRTC for sending data. 
+
 ### Acceleration:
 Add one of our acceleration sharing methods to your mobile device javascript and you can send movement data as it is read from the accelerometer. You can select to use data including or excluding gravity.  
 
@@ -262,12 +263,25 @@ imperio.emitData(callback, data);
 
 Define any action you would like to occur each time you send data.  This function will receive whatever data you pass in as its first parameter. This is a great place to update the emitting devices view as well.
 
+**Note:** if no callback is desired just pass in null as the first argument.
+
 **data**
 
 Use this data to pass information between devices for any purpose you desire. This may be a USVString, a Blob, an ArrayBuffer, or an ArrayBufferView.    
 
 #Listeners
-When you would like to take action upon 
+When you would like to take action upon all the great data you can now receive, all you need to do is add the corresponding listener method.  All listener methods have the same structure and will dynamically switch between WebSockets and WebRTC for receiving data. 
+
+To listen to acceleration data invoke the below method.
+```javascript
+imperio.accelerationListener(callback);
+```
+
+**
+
+**callback[optional]**
+
+Optional parameter to define the action you would like to occur each time the corresponding data is received.  This function will receive the corresponding data object ([acceleration](https://github.com/imperiojs/imperio/wiki/Features-page#acceleration-object), [gyroscope](https://github.com/imperiojs/imperio/wiki/Features-page#gyroscope-object), [geolocation](https://github.com/imperiojs/imperio/wiki/Features-page#geolocation-object), [gestures](https://github.com/imperiojs/imperio/wiki/Features-page#event-object)), or discretionary data, as its first parameter.  
 
 #Connection:
 You can access your socketID on the imperio object

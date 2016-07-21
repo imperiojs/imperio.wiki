@@ -288,12 +288,12 @@ Establishing a connection is easy. The library is set up to use WebSockets and o
 
 ###WebSocket
 
-Desktop/Listener Code
+**Desktop/Listener Code**
 ```javascript
 imperio.listenerRoomSetup(callback[optional]);
 ```
 
-Mobile/Emitter Code
+**Mobile/Emitter Code**
 ```javascript
 imperio.emitRoomSetup(callback[optional]);
 ```
@@ -310,4 +310,4 @@ If you would like to add WebRTC functionality to your page include the below met
 imperio.webRTCConnect();
 ```
 
-***Note:*** For testing purposes we included the google STUN server, but you will want to reassign <code>imperio.webRTCConfiguration</code> if you are implementing in a production environment.
+**Note:** For testing purposes we included the google STUN server, but you will want to reassign <code>imperio.webRTCConfiguration</code> if you are implementing in a production environment.

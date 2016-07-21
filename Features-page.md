@@ -43,7 +43,7 @@ Optional final parameter to define a method for modifying the event data before 
     </tr>
   </tbody>
 </table>
-### Gyroscope
+### Gyroscope:
 ```javascript
 imperio.emitGyroscope(localCallback[optional], modifyDataCallback[optional]);
 ```
@@ -77,7 +77,7 @@ Optional final parameter to define a method for modifying the event data before 
   </tbody>
 </table>
 
-### Geolocation
+### Geolocation:
 ```javascript
 imperio.emitGeoLocation(localCallback[optional], modifyDataCallback[optional]);
 ```
@@ -238,7 +238,7 @@ Optional final parameter to define a method for modifying the event data before 
 
 * The tap gesture receives the [mouseClick](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) event from the global window.
 
-## Discretionary Data
+## Discretionary Data:
 In order to provide more flexibility and communication options, we also provide a data channel that you can use to send any other type of data that you choose.  This could be the current player's turn in a game for example.
 ```javascript
 imperio.emitData(callback, data);
@@ -251,7 +251,7 @@ Use this data to pass information between devices for any purpose you desire. Th
 
 #Listeners
 When you would like to take action upon 
-## Connection:
+#Connection:
 You can access your socketID on the imperio object
 ```javascript
 imperio.myID = null;

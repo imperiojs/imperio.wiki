@@ -8,16 +8,21 @@ npm install imperio --save
 //client side hmtl
 <script src='./dist/imperio.min.js'></script>
 ```
-The above code needs to included on all client side html pages that makes use of Imperio
+The above code needs to included on all client side html pages that make use of Imperio
 ```javascript
 //desktop browser js
 imperio.listenerRoomSetup();
 ```
-One client sets up connection, generally the desktop browser, setups connection and listens for an emit from other clients. However, any client can setup and listen for a socket emit as long as the line above is in their js file
+One client sets up connection, generally the desktop browser, and listens for an emit from other clients. However, any client can setup and listen for a socket emit as long as the line above is in their js file. 
 ```javascript
-//desktop browser js
+//mobile browser js
+const myElement = document.getElementById('element name');
+
 imperio.emitRoomSetup();
+
+imperio.gesture('swipe', myElement);
 ```
+The other client(s), generally the mobile, need the above code in their js in order to emit a method from the imperio library. The `imperio.gesture()` method is an example method from our library. Check out the features wiki to see the full suite of features available for development
 
 
 
@@ -28,12 +33,10 @@ Imperio serve side functions are currently Express middleware. Implementing Impe
 const imperio = require('imperio')(server);
 ```
 Require the module and pass it the server object of your app
-
 ```javascript
 app.use(express.static(path.join(`{path/from/server/to/node_modules}/node_modules/imperio`)));
 ```
 Add a static route so your client will get the correct files from our node module
-
 ```javascript
 app.get('/:nonce', imperio.init(),
    (req, res) => {

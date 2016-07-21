@@ -1,14 +1,15 @@
-## Using the Client Methods
+# Using the Client Methods
 The front-end library is split into 3 main Categories: Emitter, Listener, and Connection Methods. Also, the Emitter and Listener methods can be categorized as Sensor based or Gesture based.
 
 
-## Emitters
-### Sensors:
+# Emitters
+## Sensors:
 We provide methods to read from the sharing device and send accelerometer, gyroscope, and gps data.
+
 ```javascript
 imperio.emitAcceleration.gravity(localCallback[optional], modifyDataCallback[optional]);
 ```
-
+**Acceleration Object**
 <table>
   <thead>
     <tr>
@@ -18,24 +19,50 @@ imperio.emitAcceleration.gravity(localCallback[optional], modifyDataCallback[opt
   </thead>
   <tbody>
     <tr>
-      <td>type</td>
-      <td>Name of the event. Like <code class="highlighter-rouge">pan</code>.</td>
+      <td>x</td>
+      <td>The amount of acceleration along the X axis. Rounded to the nearest whole number.</td>
     </tr>
     <tr>
-      <td>start</td>
-      <td>Boolean for continuous events (pinch, pan, rotate) to identify when the event begins.</td>
+      <td>y</td>
+      <td>The amount of acceleration along the Y axis. Rounded to the nearest whole number.</td>
     </tr>
     <tr>
-      <td>end</td>
-      <td>Boolean for continuous events (pinch, pan, rotate) to identify when the event ends.</td>
-    </tr>
-    <tr>
-      <td>deltaX</td>
-      <td>Movement of the X axis.</td>
+      <td>z</td>
+      <td>The amount of acceleration along the Z axis. Rounded to the nearest whole number.</td>
     </tr>
   </tbody>
 </table>
-### Gestures:
+```javascript
+imperio.emitGyroscope(localCallback[optional], modifyDataCallback[optional]);
+```
+**Gyroscope Object**
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>alpha</td>
+      <td>A number representing the motion of the device around the z axis, express in degrees with values ranging from 0 to 360, rounded to the nearest whole number.</td>
+    </tr>
+    <tr>
+      <td>beta</td>
+      <td>A number representing the motion of the device around the x axis, express in degrees with values ranging from -180 to 180, rounded to the nearest whole number. This represents a front to back motion of the device.</td>
+    </tr>
+    <tr>
+      <td>gamma</td>
+      <td>A number representing the motion of the device around the y axis, express in degrees with values ranging from -90 to 90, rounded to the nearest whole number. This represents a left to right motion of the device.</td>
+    </tr>
+  </tbody>
+</table>
+
+```javascript
+imperio.emitGyroscope(localCallback[optional], modifyDataCallback[optional]);
+```
+## Gestures:
 This method adds an event listener for the gesture of your choice [(options)](https://github.com/imperiojs/imperio/blob/master/lib/client/Emitters/gesture.js) and emits that data to connected listening devices.
 ```javascript
 imperio.gesture('gesture', htmlElement, localCallback[optional], modifyDataCallback[optional]);
@@ -52,7 +79,7 @@ Optional parameter to define any action you would like to occur each time the ev
 **modifyDataCallback[optional]**
 Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
 
-### Event Object
+## Event Object
 <table>
   <thead>
     <tr>
@@ -166,7 +193,7 @@ Optional final parameter to define a method for modifying the event data before 
 
 * The tap gesture receives the [mouseClick](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent) event from the global window.
 
-### Discretionary Data
+## Discretionary Data
 In order to provide more flexibility and communication options, we also provide a data channel that you can use to send any other type of data that you choose.  This could be the current player's turn in a game for example.
 ```javascript
 imperio.emitData(callback, data);
@@ -177,7 +204,7 @@ Define any action you would like to occur each time you send data.  This functio
 **data**
 Use this data to pass information between devices for any purpose you desire. This may be a USVString, a Blob, an ArrayBuffer, or an ArrayBufferView.    
 
-##Listeners
+#Listeners
 When you would like to take action upon 
 ## Connection:
 You can access your socketID on the imperio object

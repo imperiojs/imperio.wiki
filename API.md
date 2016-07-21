@@ -279,11 +279,24 @@ imperio.accelerationListener(callback);
 
 **Other listeners: _gyroscope, geoLocation, tap, data, pan, pinch, press, pressUp, rotate, and swipe._**
 
-**callback[optional]**
+**callback**
 
 Optional parameter to define the action you would like to occur each time the corresponding data is received.  This function will receive the corresponding data object ([acceleration](https://github.com/imperiojs/imperio/wiki/Features-page#acceleration-object), [gyroscope](https://github.com/imperiojs/imperio/wiki/Features-page#gyroscope-object), [geolocation](https://github.com/imperiojs/imperio/wiki/Features-page#geolocation-object), [gestures](https://github.com/imperiojs/imperio/wiki/Features-page#event-object)), or discretionary data, as its first parameter.  
 
 #Connection:
+Establishing a connection is easy. The library is set up to use WebSockets and optionally WebRTC.  The listening device (desktop) will create a unique room that emitting devices (mobile) join when they load.
+
+Desktop/Listener Code
+```javascript
+imperio.listenerRoomSetup(callback[optional]);
+```
+
+Mobile/Emitter Code
+```javascript
+imperio.emitRoomSetup(callback[optional]);
+```
+
+
 You can access your socketID on the imperio object
 ```javascript
 imperio.myID = null;

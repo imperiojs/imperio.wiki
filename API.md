@@ -283,8 +283,10 @@ imperio.accelerationListener(callback);
 
 Optional parameter to define the action you would like to occur each time the corresponding data is received.  This function will receive the corresponding data object ([acceleration](https://github.com/imperiojs/imperio/wiki/Features-page#acceleration-object), [gyroscope](https://github.com/imperiojs/imperio/wiki/Features-page#gyroscope-object), [geolocation](https://github.com/imperiojs/imperio/wiki/Features-page#geolocation-object), [gestures](https://github.com/imperiojs/imperio/wiki/Features-page#event-object)), or discretionary data, as its first parameter.  
 
-#Connection:
-Establishing a connection is easy. The library is set up to use WebSockets and optionally WebRTC.  The listening device (desktop) will create a unique room that emitting devices (mobile) join when they load.
+#Connection
+Establishing a connection is easy. The library is set up to use WebSockets and optionally WebRTC.  The listening device (desktop) will create a unique room that emitting devices (mobile) join when they load the page.
+
+###WebSocket
 
 Desktop/Listener Code
 ```javascript
@@ -296,34 +298,16 @@ Mobile/Emitter Code
 imperio.emitRoomSetup(callback[optional]);
 ```
 
+**callback[optional]**
 
-You can access your socketID on the imperio object
+Optional parameter to define any action you would like to occur after the device establishes a connection to the socket server. This is a great place to let your users know a successful connection has been made.  This method also sets a property on the imperio object that can be used to display the current connection method, accessible at <code>imperio.connectionType</code>;
+
+###WebRTC
+
+If you would like to add WebRTC functionality to your page include the below method on both mobile and desktop pages.  When invoked, it will check for WebRTC support and only initiate a connection if that device is capable.
+
 ```javascript
-imperio.myID = null;
-```
-As well as the ID
-imperio.otherIDs = null;
-Check if webRTC is supported by client imperio.webRTCSupport will be true or false
-```javascript
-imperio.webRTCSupport = require('./webRTC/webRTCSupport.js');
+imperio.webRTCConnect();
 ```
 
-imperio.webRTCConfiguration = { iceServers: [{ url: 'stun:stun.l.google.com:19302' }] };
-// determines if current connection is socket or rtc
-imperio.connectionType = null;
-// initiate webRTC connection
-imperio.webRTCConnect = require('./webRTC/webRTCConnect.js');
-
-
-imperio.emitRoomSetup = require('./Emitters/emitRoomSetup.js');
-// emits socket event to request nonce timeout data
-imperio.requestNonceTimeout = require('./Emitters/requestNonceTimeout.js');
-
-// establishes connection to socket and shares room it should connnect to
-imperio.listenerRoomSetup = require('./Listeners/listenerRoomSetup.js');
-
-
-// sets up listener for changes to client connections to the room
-imperio.roomUpdate = require('./roomUpdate.js');
-// sends updates on nonce timeouts to the browser
-imperio.nonceTimeoutUpdate = require('./Listeners/nonceTimeoutUpdate.js');
+***Note:*** For testing purposes we included the google STUN server, but you will want to reassign <code>imperio.webRTCConfiguration</code> if you are implementing in a production environment.

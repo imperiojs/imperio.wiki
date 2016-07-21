@@ -5,11 +5,19 @@ The front-end library is split into 3 main Categories: Emitter, Listener, and Co
 # Emitters
 ## Sensors:
 We provide methods to read from the sharing device and send accelerometer, gyroscope, and gps data.
+### Acceleration:
+
 
 ```javascript
 imperio.emitAcceleration.gravity(localCallback[optional], modifyDataCallback[optional]);
 imperio.emitAcceleration.noGravity(localCallback[optional], modifyDataCallback[optional]);
 ```
+**localCallback[optional]**
+Optional parameter to define any action you would like to occur each time the event is fired.  This function will receive the Acceleration Object built each time the devicemotion event fires.  This is a great place to update the emitting devices view based on the new event.
+
+**modifyDataCallback[optional]**
+Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
+
 **Acceleration Object**
 <table>
   <thead>
@@ -33,9 +41,16 @@ imperio.emitAcceleration.noGravity(localCallback[optional], modifyDataCallback[o
     </tr>
   </tbody>
 </table>
+### Gyroscope
 ```javascript
 imperio.emitGyroscope(localCallback[optional], modifyDataCallback[optional]);
 ```
+**localCallback[optional]**
+Optional parameter to define any action you would like to occur each time the event is fired.  This function will receive the Gyroscope Object built each time the deviceorientation event fires.  This is a great place to update the emitting devices view based on the new event.
+
+**modifyDataCallback[optional]**
+Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
+
 **Gyroscope Object**
 <table>
   <thead>
@@ -60,9 +75,30 @@ imperio.emitGyroscope(localCallback[optional], modifyDataCallback[optional]);
   </tbody>
 </table>
 
+### Geolocation
 ```javascript
-imperio.emitGyroscope(localCallback[optional], modifyDataCallback[optional]);
+imperio.emitGeoLocation(localCallback[optional], modifyDataCallback[optional]);
 ```
+**Geolocation Object**
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>coords</td>
+      <td>Returns a <a href="/en-US/docs/Web/API/Coordinates" title="The Coordinates interface represents the position and altitude of the device on Earth, as well as the accuracy with which these properties are calculated."><code>Coordinates</code></a> object defining the current location.</td>
+    </tr>
+    <tr>
+      <td>timestamp</td>
+      <td>Returns a <a href="/en-US/docs/Web/API/DOMTimeStamp" title="The DOMTimeStamp type represents an absolute or relative amount of milliseconds, depending on the specification in which it appears."><code>DOMTimeStamp</code></a> representing the time at which the location was retrieved.</td>
+    </tr>
+  </tbody>
+</table>
+
 ## Gestures:
 This method adds an event listener for the gesture of your choice [(options)](https://github.com/imperiojs/imperio/blob/master/lib/client/Emitters/gesture.js) and emits that data to connected listening devices.
 ```javascript

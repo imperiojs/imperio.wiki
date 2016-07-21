@@ -277,7 +277,7 @@ To listen to acceleration data invoke the below method.
 imperio.accelerationListener(callback);
 ```
 
-**
+**Other listeners: _gyroscope, geoLocation, tap, data, pan, pinch, press, pressUp, rotate, and swipe._**
 
 **callback[optional]**
 

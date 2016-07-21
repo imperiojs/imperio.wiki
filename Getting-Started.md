@@ -11,6 +11,8 @@ npm install imperio --save
 The above code needs to included on all client side html pages that makes use of Imperio
 
 ```javascript
+\\client js
+```
 
 ### Server Side Implementation
 Imperio serve side functions are currently Express middleware. Implementing Imperio will require Express to be installed and required. We use several Express middleware (body-parser, cookie-parser, useragent) which are invoked before imperio middleware is invoked. These middleware handle the creation of connection sessions and authenticates connections to these sessions.

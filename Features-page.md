@@ -1,1 +1,102 @@
-features page
+## Using the Client Methods
+The front-end library is split into 3 main Categories: Emitter, Listener, and Connection Methods. Also, the Emitter and Listener methods can be categorized as Sensor based or Gesture based.
+
+
+## Emitters
+### Sensors:
+We provide methods to read from the sharing device and share accelerometer, gyroscope, and gps data.
+
+### Gestures:
+This method adds an event listener for the gesture of your choice [(options)](https://github.com/imperiojs/imperio/blob/master/lib/client/Emitters/gesture.js) and emits that data to connected listening devices.
+```javascript
+imperio.gesture('gesture', htmlElement, localCallback[optional], modifyDataCallback[optional]);
+```
+**gesture**
+This option determines which type of gesture to emit to any connected listener devices (options being swipe, tap, pan, pinch, rotate, press, pressUp).
+
+**htmlElement**
+Defines on which particular DOM element to attach the gesture recognizer.
+
+**localCallback[optional]**
+Optional parameter to define any action you would like to occur each time the event is fired.  This function will receive the event object received when the gesture fires as it's 1st parameter.  This is a great place to update the emitting devices view based on the new event.
+
+**modifyDataCallback[optional]**
+Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
+
+### Discretionary Data
+In order to provide more flexibility and communication options, we also provide a data channel that you can use to send any other type of data that you choose.  This could be the current player's turn in a game for example.
+```javascript
+imperio.emitData(callback, data);
+```
+**callback**
+Define any action you would like to occur each time you send data.  This function will receive whatever data you pass in as its first parameter. This is a great place to update the emitting devices view as well.
+
+**data**
+Use this data to pass information between devices for any purpose you desire. This may be a USVString, a Blob, an ArrayBuffer, or an ArrayBufferView.    
+
+##Listeners
+When you would like to take action upon 
+## Connection:
+You can access your socketID on the imperio object
+```javascript
+imperio.myID = null;
+```
+As well as the ID
+imperio.otherIDs = null;
+Check if webRTC is supported by client imperio.webRTCSupport will be true or false
+```javascript
+imperio.webRTCSupport = require('./webRTC/webRTCSupport.js');
+```
+
+imperio.webRTCConfiguration = { iceServers: [{ url: 'stun:stun.l.google.com:19302' }] };
+// determines if current connection is socket or rtc
+imperio.connectionType = null;
+// initiate webRTC connection
+imperio.webRTCConnect = require('./webRTC/webRTCConnect.js');
+// will store the dataChannel where webRTC data will be passed
+imperio.dataChannel = null;
+// peerConnection stored on imperio
+imperio.peerConnection = null;
+
+// storage place for pointers to callback functions passed into handler functions
+imperio.callbacks = {};
+// sets up listener for motion data and emits object containing x,y,z coords
+imperio.emitAcceleration = require('./Emitters/emitAcceleration.js');
+// sets up a listener for location data and emits object containing coordinates and time
+imperio.emitGeoLocation = require('./Emitters/emitGeoLocation.js');
+// sets up a listener for orientation data and emits object containing alpha, beta, and gamma data
+imperio.emitGyroscope = require('./Emitters/emitGyroscope.js');
+// establishes connection to socket and shares room it should connnect to
+imperio.emitRoomSetup = require('./Emitters/emitRoomSetup.js');
+// emit any data you want
+imperio.emitData = require('./Emitters/emitData.js');
+// emits socket event to request nonce timeout data
+imperio.requestNonceTimeout = require('./Emitters/requestNonceTimeout.js');
+// sets up listener for tap event on listener
+imperio.tapListener = require('./Listeners/tapListener.js');
+// sets up listener for accel event/data on listener
+imperio.geoLocationListener = require('./Listeners/geoLocationListener.js');
+// sets up listener for location event/data on listener
+imperio.accelerationListener = require('./Listeners/accelerationListener.js');
+// sets up listener for gyro event/data on listener
+imperio.gyroscopeListener = require('./Listeners/gyroscopeListener.js');
+// establishes connection to socket and shares room it should connnect to
+imperio.listenerRoomSetup = require('./Listeners/listenerRoomSetup.js');
+// listen for data event
+imperio.dataListener = require('./Listeners/dataListener.js');
+
+imperio.gesture = require('./Emitters/gesture.js');
+const events = ['pan', 'pinch', 'press', 'pressUp', 'rotate', 'swipe'];
+events.forEach(event => {
+  const eventHandler = `${event}Listener`;
+  imperio[eventHandler] = callback => {
+    imperio.callbacks[event] = callback;
+    imperio.socket.on(event, eventObject => {
+      if (callback) callback(eventObject);
+    });
+  };
+});
+// sets up listener for changes to client connections to the room
+imperio.roomUpdate = require('./roomUpdate.js');
+// sends updates on nonce timeouts to the browser
+imperio.nonceTimeoutUpdate = require('./Listeners/nonceTimeoutUpdate.js');

@@ -5,9 +5,12 @@ npm install imperio --save
 
 ### Client Side Implementation
 ```javascript 
+//client side hmtl
 <script src='./dist/imperio.min.js'></script>
 ```
 The above code needs to included on all client side html pages that makes use of Imperio
+
+```javascript
 
 ### Server Side Implementation
 Imperio serve side functions are currently Express middleware. Implementing Imperio will require Express to be installed and required. We use several Express middleware (body-parser, cookie-parser, useragent) which are invoked before imperio middleware is invoked. These middleware handle the creation of connection sessions and authenticates connections to these sessions.
@@ -25,16 +28,32 @@ Add a static route so your client will get the correct files from our node modul
 ```javascript
 app.get('/', imperio.init(),
    (req, res) => {
-     console.log("we're hitting the server");
      if (req.imperio.isDesktop) {
-       res.sendFile(path.join(__dirname, "index.html"));
-       // res.render(`../client/browser.html`);
+       res.sendFile(path.join(__dirname, "route/from/server/to/desktop/html/file"));
      } else if (req.imperio.isMobile) {
-       console.log("hitting mobile now");
-       // TODO if token is on request, sent to tap in appropriate room
-       res.render(path.join(__dirname, "client/mobileSecurityPage"));
+       res.render(path.join(__dirname, "route/from/server/to/mobile/html/file"));
      }
    }
  );
 ```
-The above is an example server GET route (using exp) 
+The above is the example of how a developer would implement a server GET route. Imperio.init() is included as middleware in your GET route.
+
+```javascript
+app.post('/', imperio.init(),
+  (req, res) => {
+    if (req.imperio.isMobile) {
+      if (req.imperio.connected) {
+        res.sendFile(path.join(__dirname, "route/from/server/to/desktop/html/file");
+      } else {
+        res.sendFile(path.join(__dirname, "route/from/server/to/desktop/html/file");
+      }
+    } else {
+      res.sendFile(path.join(__dirname, "route/to/404/page"));
+    }
+  }
+);
+```
+
+The above is an example of how a developer would implement a POST route.
+
+

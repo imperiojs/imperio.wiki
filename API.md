@@ -22,6 +22,15 @@ Optional parameter to define any action you would like to occur each time the ev
 
 Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
 
+**Removing Acceleration**
+
+You can remove the acceleration emitting listeners by invoking.
+
+```javascript
+imperio.emitAcceleration.removeGravity();
+imperio.emitAcceleration.removeNoGravity();
+```
+
 ###**Acceleration Object**
 <table>
   <thead>
@@ -49,7 +58,7 @@ Optional final parameter to define a method for modifying the event data before 
 This method allows you to share gyroscope data from your mobile device as it is read.  
 
 ```javascript
-imperio.emitGyroscope(localCallback[optional], modifyDataCallback[optional]);
+imperio.emitGyroscope.start(localCallback[optional], modifyDataCallback[optional]);
 ```
 **localCallback[optional]**
 
@@ -58,6 +67,13 @@ Optional parameter to define any action you would like to occur each time the ev
 **modifyDataCallback[optional]**
 
 Optional final parameter to define a method for modifying the event data before it is sent to the connected listeners.  
+
+**Remove Gyroscope**
+
+You can remove the gyroscope emitting listeners by invoking.
+```javascript
+imperio.emitGyroscope.remove();
+```
 
 ###**Gyroscope Object**
 <table>

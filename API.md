@@ -42,15 +42,15 @@ imperio.emitAcceleration.removeNoGravity();
   <tbody>
     <tr>
       <td>x</td>
-      <td>The amount of acceleration along the X axis. Rounded to the nearest whole number.</td>
+      <td>The amount of acceleration along the X axis.</td>
     </tr>
     <tr>
       <td>y</td>
-      <td>The amount of acceleration along the Y axis. Rounded to the nearest whole number.</td>
+      <td>The amount of acceleration along the Y axis.</td>
     </tr>
     <tr>
       <td>z</td>
-      <td>The amount of acceleration along the Z axis. Rounded to the nearest whole number.</td>
+      <td>The amount of acceleration along the Z axis.</td>
     </tr>
   </tbody>
 </table>
@@ -86,15 +86,15 @@ imperio.emitGyroscope.remove();
   <tbody>
     <tr>
       <td>alpha</td>
-      <td>A number representing the motion of the device around the z axis, express in degrees with values ranging from 0 to 360, rounded to the nearest whole number.</td>
+      <td>A number representing the motion of the device around the z axis, express in degrees with values ranging from 0 to 360.</td>
     </tr>
     <tr>
       <td>beta</td>
-      <td>A number representing the motion of the device around the x axis, express in degrees with values ranging from -180 to 180, rounded to the nearest whole number. This represents a front to back motion of the device.</td>
+      <td>A number representing the motion of the device around the x axis, express in degrees with values ranging from -180 to 180. This represents a front to back motion of the device.</td>
     </tr>
     <tr>
       <td>gamma</td>
-      <td>A number representing the motion of the device around the y axis, express in degrees with values ranging from -90 to 90, rounded to the nearest whole number. This represents a left to right motion of the device.</td>
+      <td>A number representing the motion of the device around the y axis, express in degrees with values ranging from -90 to 90. This represents a left to right motion of the device.</td>
     </tr>
   </tbody>
 </table>

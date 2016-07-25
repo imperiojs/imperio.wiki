@@ -1,11 +1,13 @@
-### These are a few example implementations
+# The following examples were put together by the team to give a glimpse at what is possible with imperio.  Links to standalone hosted versions of DuckHint-imperio and fluctus are provided.  Iacto and umbra are available on [our website](imperiojs.com)
 
-### [Iacto](https://github.com/imperiojs/iacto)
-Iacto is an example that tests the gesture methods of Imperio.It creates several boxes on the mobile Client which are labelled with the name of the Imperio methods built on those boxes. When a box on the mobile client is triggered with its type of method, a corresponding box on the desktop Client responds in a similar way to the gesture made on the mobile client.
+## [DuckHunt-imperio](https://duckhunt-imperio.herokuapp.com/) - self explanatory
+Based on DuckHunt-JS by Matt Surabian.  We added the imperio library to enable the player to use his/her mobile phone as a gun.  Simply calibrate the corners of your screen and you are ready to play!
 
-### [Fluctus](https://github.com/imperiojs/fluctus)
-Fluctus is an example that creates an awesome streaming graph based accelerometer data from the mobile client. Once the connection is made between our mobile client and our desktop client, the mobile client emits accelerometer data to the desktop client. The desktop client interprets the x y z data from the mobile and, based on that, plots a visually appealing  graph.
+## [Iacto](https://github.com/imperiojs/iacto) - to throw
+Iacto shows the range of gestures exposed to developers through imperio.  Connect with your mobile device and watch as the boxes on your desktop respond to your commands.
 
-### [Umbra](https://github.com/imperiojs/umbra)
-Umbra uses the mobile client as  "flashlight", which emits accelerometer data. The desktop client then interprets this data to form a shadow behind the string. As if shining light through string.
- 
+## [Fluctus](https://fluctus.herokuapp.com/) - flow or wave
+Fluctus implements chartjs to display a users accelerometer data with corresponding line charts for x, y, and z directions.  It currently includes gravity, drop your device (make sure you safely catch it though) for a fun physics lesson.
+
+## [Umbra](https://github.com/imperiojs/umbra) - shadow
+Connect your mobile to act as flashlight.  Using the phones gyroscope cast a shadow behind the word imperio (can't let you forget the name).  
